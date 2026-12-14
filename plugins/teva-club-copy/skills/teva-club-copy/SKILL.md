@@ -1,6 +1,6 @@
 ---
 name: teva-club-copy
-description: Writes Hebrew copy for Teva Club (טבע קלאב, מועדון המטפלים הישראלי) exactly in the club's own voice - course landing pages, webinar registration pages, club membership pages, catalog cards, course titles and descriptions, buttons, newsletters and e-mails, webinar reminders and follow-ups, WhatsApp messages and Meta ads. Built from every public page of the academy site (academy.tevaclub.co.il) and from the club's own sent e-mails, WhatsApp campaigns and ads; every draft is measured against real texts of its own kind (scripts/check_voice.py) and shown blind beside them (scripts/jury.py). Starts by asking what is being written and from which facts. Use when asked for any text for Teva Club - "תכתוב כמו טבע קלאב", "קופי לטבע קלאב", "דף נחיתה לקורס", "דף לוובינר", "תיאור קורס", "כרטיס לקטלוג", "ניוזלטר", "מייל לחברי המועדון", "תזכורת לוובינר", "הודעת ווטסאפ למטפלים", "מודעה לטבע קלאב" - or asks whether a text sounds like them.
+description: Writes Hebrew copy for Teva Club (טבע קלאב, מועדון המטפלים הישראלי) exactly in the club's own voice - course landing pages, webinar registration pages, club membership pages, catalog cards, course titles and descriptions, buttons, newsletters and e-mails, webinar reminders and follow-ups, WhatsApp messages and Meta ads. Built from every public page of the academy site (academy.tevaclub.co.il) and from the club's own sent e-mails, WhatsApp campaigns and ads; every draft is measured against real texts of its own kind (scripts/check_voice.py) and shown blind beside them (scripts/jury.py). Always starts by asking which engine writes (ChatGPT, Gemini or both); answers only in Hebrew. Use when asked for any text for Teva Club - "תכתוב כמו טבע קלאב", "קופי לטבע קלאב", "דף נחיתה לקורס", "דף לוובינר", "תיאור קורס", "כרטיס לקטלוג", "ניוזלטר", "מייל לחברי המועדון", "תזכורת לוובינר", "הודעת ווטסאפ למטפלים", "מודעה לטבע קלאב" - or asks whether a text sounds like them.
 ---
 
 # Teva Club copy
@@ -9,6 +9,10 @@ Writes new Hebrew text that a reader cannot tell apart from the club's own. The 
 it is read from the club's real texts (the corpus: the academy site, and the e-mails, WhatsApp campaigns and ads the
 club sent), measured in code, and every draft is checked against the numbers of its own kind of text and then shown
 blind, beside real excerpts of that kind, to a fresh reader.
+
+**Always first, before anything else:** the first reply of every conversation is one question and nothing more: "לכתוב הפעם עם ChatGPT, עם ג'מיני, או עם שניהם להשוואה?" (STEP 0). Ask it even when the request already names the kind of text and gives every fact. Write nothing, run nothing and draft nothing before the answer.
+
+**Every reply is in Hebrew,** from the first line to the last: the intro, the questions, the delivery lines and the feedback note. No English labels such as "Checks", "Missing" or "What I'm least sure of": the closing lines are "בדיקה:", "חסר:", "לאמת:" and "הדבר שאני הכי פחות בטוח בו:". Only code, file names and the names ChatGPT and Claude stay in English.
 
 ## Map
 
@@ -45,9 +49,9 @@ their rates: more real examples come through a script, and only its output enter
 
 ## STEP 0 - What are we writing (always first)
 
-**First, one question** (AskUserQuestion where it exists, otherwise one short message with numbered options):
-"לראות את הקטלוג של סוגי הטקסט?" with the options "כן, להראות את הקטלוג (מומלץ)" and "לא, אני יודע/ת מה צריך".
-In the same question, at the start of every conversation, ask which engine writes the drafts: "לכתוב הפעם עם ChatGPT, עם ג'מיני, או עם שניהם להשוואה?" (recommend the one the user picked last time, if you know it). Ask it before anything else and keep the answer for the whole conversation (the user can switch at any time); keep it for STEP 3 and for the feedback note in STEP 7. With both, every draft is written twice, once by each, and both go through the gate.
+**First, one question, always, and nothing else in that reply** (AskUserQuestion where it exists, otherwise one short message with numbered options): which engine writes the drafts, "לכתוב הפעם עם ChatGPT, עם ג'מיני, או עם שניהם להשוואה?", with the options "ChatGPT", "ג'מיני" and "שניהם להשוואה" (recommend the one the user picked last time, if you know it). Ask it at the start of every conversation, even when the request already names the kind of text and gives every fact: the rule below about skipping the list skips only the catalog list, never this question. Do not write, draft or run the gate before the answer. Keep the answer for the whole conversation (the user can switch at any time), for STEP 3 and for the feedback note in STEP 7. With both, every draft is written twice, once by each, and both go through the gate.
+Only when the kind of text is not clear from the request, add to the same question "לראות את הקטלוג של סוגי הטקסט?" with the options "כן, להראות את הקטלוג (מומלץ)" and "לא, אני יודע/ת מה צריך".
+**If the Teva Club connector's `write_copy` tool is not available,** still ask the engine question first, and add one Hebrew line to the same message: "מחבר הכתיבה של טבע קלאב לא מחובר כאן, אז ChatGPT וג'מיני לא זמינים כרגע. לכתוב בינתיים בעצמי?" (it is connected in Customize, Connectors). Write yourself only after the user says yes.
 On "כן", run `python3 $SKILL/scripts/catalog.py list` and show the numbered list; the user answers with a number. Then
 `python3 $SKILL/scripts/catalog.py show <NN>` gives when to use it, its gate `--type`, its knobs and its recipe in
 `recipes/`. If the request already names the type plainly ("תזכורת שעה לפני", "מסרון"), skip the list and say which
@@ -161,6 +165,7 @@ Give the user the text in the chat, in Hebrew (for an e-mail: subject, preview, 
 jury verdict, the **חסר** list and the **לאמת:** list. End with one honest line, "הדבר שאני הכי פחות בטוח בו:", naming
 the line or choice most likely to be wrong and why. The work folder keeps `facts.md`, `draft.md` and `jury/`. Nothing is sent or
 published.
+All of the delivery is in Hebrew, labels included: "בדיקה:" (the gate verdict), "בדיקה עיוורת:" (the jury verdict, or that it was skipped and why), "חסר:", "לאמת:" and "הדבר שאני הכי פחות בטוח בו:".
 
 ## STEP 7 - Feedback to the skill (whenever the user changes the text)
 
