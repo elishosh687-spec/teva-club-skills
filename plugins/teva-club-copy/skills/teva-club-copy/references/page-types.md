@@ -5,6 +5,56 @@ Read from the 42 course landing pages, 8 webinar pages and 4 club pages on 15/11
 the corpus; text in plain double quotes is a pattern with slots or a paraphrase. For sentence-level voice see
 `voice.md`; for cards, titles and buttons alone see `short-formats.md`.
 
+## Contents
+
+- 0. Read this first: five facts about the corpus that change how to copy it
+- 1. Course landing page template
+- <כותרת: שם הקורס או התוצאה>
+- <כותרת משנה: משפט הבטחה ארוך, שרשרת תוצאות>
+- <שם המוצר: קורס X / לקורס "X">
+- לחצו כאן והפכו למומחים ב<תחום>          [כפתור: אני רוצה להצטרף!]
+- <השיטה / למה זה עובד>                    (8/16)
+- <X יאפשר לכם: / תוביל אתכם:>  8–9 בולטים
+- <משפט מסכם כ-H2>                           (4/16)
+- לחצו כאן והצטרפו עכשיו לקורס              [כפתור: אני רוצה לקבל את הידע הזה!]
+- בוגרים ממליצים
+- <שם המרצה> - המרצה והמומחית ל<תחום>
+- לחצו כאן ולמדו מהמומחה/ית                 [כפתור: אני רוצה להצטרף עכשיו]
+- מה כוללת התוכנית הייחודית:  5–8 תתי-כותרות מודגשות
+- לחצו כאן והצטרפו לקורס מנצח               [כפתור: אני רוצה לקבל את כל הטוב הזה!]
+- למי הקורס מתאים:  5–7 בולטים
+- לחצו כאן ותהיו חלק מקבוצת מטפלים מובילה    [כפתור: אני רוצה להיות מטפל מוביל!]
+- סילבוס הקורס
+- לחצו כאן ושדרגו את הקליניקה שלכם           [כפתור: אני רוצה לשדרג את הטיפול שלי!]
+- בוגרים ממליצים
+- השקעה מקצועית משתלמת
+- לחצו כאן והפכו למטפלים מובילים!           [כפתור: אני רוצה להצטרף עכשיו !]
+- 2. The CTA system
+- 3. Offer and price block
+- השקעה מקצועית משתלמת
+- לחצו כאן והפכו למטפלים מובילים!
+- השקעה מקצועית משתלמת
+- לחצו כאן והפכו למטפלים מובילים!
+- השקעה מקצועית משתלמת
+- לחצו כאן והפכו למטפלים מובילים!
+- מחיר התכנית
+- לחצו כאן כדי להצטרף עכשיו
+- ( מותנה בראיון קבלה)
+- לחצו כאן והפכו את הקליניקה שלכם לבלתי ניתנת להחלפה!
+- הטבות מיוחדות
+- השגנו עבורכם 2 הטבות מיוחדות, שיעזרו לכם לקדם ולנהל את הקליניקה שלכם באופן מקצועי יותר, פשוט יותר ונוח יותר.
+- השווי המלא של התוכנית:
+- להשלים ₪
+- ניתן לרכוש עכשיו את הקורס המלא במחירים מיוחדים:
+- לחצו כאן ורכשו את הקורס ״מאסטר בדיקות מעבדה״ במחיר מיוחד
+- מה מקבלים:
+- השקעה מקצועית משתלמת
+- 4. Proof blocks
+- 5. Who-for, syllabus, includes, what-you-get, FAQ
+- 6. Webinar registration page template (8 webinar pages + `/not-only-belly`)
+- 7. Club / membership page template (`/join-club`, `/vip-club-2`, `/community`, `/discounts`)
+- 8. What the 1027 pages do differently (`/bach-trauma`, `/bach-trauma-webinar`)
+
 **Which build to copy:** a new course page → build A (section 1.1), the 2026 house template. A year-long
 specialization → build C (1.3). A webinar registration page → the 2026 webinar build (section 6). A club page →
 section 7. The Bach line or anything in the new register → the 1027 build (section 8). Build B (2025) is legacy:

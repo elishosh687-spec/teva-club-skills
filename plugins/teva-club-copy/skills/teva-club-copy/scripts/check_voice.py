@@ -11,8 +11,12 @@ FAIL (the draft is not delivered):
   - sentences longer than any of the real texts of the kind (median above their maximum)
 WARN (fix unless there is a reason): buttons not in the reader's first-person voice the site uses, a landing page without
   the "לחצו כאן ו..." line over its buttons, sentences or exclamation marks beyond most of the site's pages.
+From the Rav Messer archive (14/12/2026, references/gate_rules.json): FAIL on "מוכח/הוכח" and "סוד/סודות"; WARN on an
+  e-mail subject with a question, "אחרון/נותרו" or a price, and on an e-mail body longer than the club's long e-mails.
+--type sms: an SMS, measured as a WhatsApp message plus its own rules (at most 201 characters, no emoji, the opt-out line).
+Every FAIL and WARN prints a fix line (תיקון) with a before/after example from references/gate_rules.json.
 
-Usage: python3 check_voice.py DRAFT.md [--type landing|webinar|club|category|lms_course|email|email_auto|whatsapp|ad]
+Usage: python3 check_voice.py DRAFT.md [--type landing|webinar|club|category|lms_course|email|email_auto|whatsapp|ad|sms]
                               [--facts FILE ...] [--json]
 Draft conventions: '#' headings, '[כפתור: text]' buttons, '> ' lines for testimonials (quoted, not measured)."""
 import argparse, json, os, re, sys
@@ -21,7 +25,7 @@ import textstats
 SKILL = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REF = os.path.join(SKILL, 'references')
 SITE_TYPES = {'landing', 'webinar', 'club', 'category', 'lms_course', 'home'}
-CHANNEL_TYPES = {'email', 'email_auto', 'whatsapp', 'ad'}   # measured on the club's own texts of that kind
+CHANNEL_TYPES = {'email', 'email_auto', 'whatsapp', 'ad', 'sms'}   # measured on the club's own texts of that kind (sms: as whatsapp)
 
 # From context/product-marketing-context.md ("ניסוחים שאסור להשתמש בהם"): the Ministry of Health warned a competing
 # college in 2022. These stay banned even where an old academy page still has them.
@@ -44,6 +48,14 @@ def norm_num(n):
     return n.replace(',', '')
 
 
+RULES = json.load(open(os.path.join(REF, 'gate_rules.json'), encoding='utf-8'))
+
+
+def subject_of(text):
+    m = re.search(r'^subject:\s*(.*)$', text, re.M)
+    return m.group(1).strip() if m else ''
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('draft')
@@ -52,6 +64,9 @@ def main():
     ap.add_argument('--json', action='store_true')
     ap.add_argument('--voice-only', action='store_true', help='skip the claims and numbers rules (to test the voice rules on real pages)')
     a = ap.parse_args()
+    kind = a.type
+    if a.type == 'sms':          # the club never kept SMS texts with stats: measured as its closest kind, WhatsApp
+        a.type = 'whatsapp'
 
     text = open(a.draft, encoding='utf-8').read()
     stats = json.load(open(os.path.join(REF, 'stats.json'), encoding='utf-8'))
@@ -70,17 +85,29 @@ def main():
     pr = m['per_1000']
     plain = text.replace('**', '')
     fails, warns = [], []
+    rule_of = {}            # message -> rule id, for the fix line
+
+    def fail(rule, msg):
+        fails.append(msg); rule_of[msg] = rule
+
+    def warn(rule, msg):
+        warns.append(msg); rule_of[msg] = rule
 
     facts_text = ' '.join(open(f, encoding='utf-8').read() for f in a.facts).replace('**', '')
 
     # 1. claims and generic-AI phrases
     for c in ([] if a.voice_only else CLAIMS):
         if c in plain:
-            fails.append(f'claim the club may not make: "{c}"')
+            fail('claim', f'claim the club may not make: "{c}"')
+    if not a.voice_only:
+        for rule, row in RULES['banned'].items():
+            hit = re.search(row['pattern'], plain)
+            if hit:
+                fail(rule, f'"{hit.group(0)}": {row["why"]}')
     for ph, row in lex['phrase_check'].items():
         in_kind = row.get('by_type', {}).get(a.type, 0)
         if row['pages'] == 0 and not in_kind and ph in plain:
-            fails.append(f'"{ph}" never appears on the {row["of"]} academy pages' + (f' or in their {where}' if where != 'pages' else '')
+            fail('generic', f'"{ph}" never appears on the {row["of"]} academy pages' + (f' or in their {where}' if where != 'pages' else '')
                          + '; it is generic copy, not theirs')
 
     # 2. numbers must come from the facts
@@ -90,16 +117,16 @@ def main():
         known = lambda n: norm_num(n) in src_nums or (len(n) >= 4 and any(norm_num(n) in t for t in src_nums))
         missing = sorted({n for n in numbers(plain) if not known(n) and n not in FREE_NUMBERS})
         if missing:
-            fails.append(f'numbers not found in the facts ({", ".join(a.facts) or "no --facts given"}): {", ".join(missing[:12])}')
+            fail('numbers', f'numbers not found in the facts ({", ".join(a.facts) or "no --facts given"}): {", ".join(missing[:12])}')
 
     # a house rule, not the voice (17/11/2026, on the lab-tests webinar ads and confirmation e-mail: "לא אוהב הרבה אימוגיז
     # זה קהל מבוגר"): stricter than the club's own e-mails and ads, on purpose, so --voice-only (real texts) skips it
-    if not a.voice_only and a.type in ('email', 'email_auto', 'whatsapp', 'ad'):
+    if not a.voice_only and a.type in ('email', 'email_auto', 'whatsapp', 'ad') and kind != 'sms':
         emo = re.compile('[\U0001F300-\U0001FAFF☀-➿⭐✅✔✨▪▫◾◽]')
         n_emo = len(emo.findall(text))
         led = [l.strip()[:30] for l in text.splitlines() if emo.match(l.strip().lstrip('-* '))]
         if n_emo > 2 or len(led) > 1:   # one line may open with one (📅 on the date line, the option chosen 17/11/2026)
-            fails.append(f"{n_emo} emoji{', ' + str(len(led)) + ' lines start with one (' + led[0] + ')' if led else ''}; "
+            fail('emoji_house', f"{n_emo} emoji{', ' + str(len(led)) + ' lines start with one (' + led[0] + ')' if led else ''}; "
                          f"house rule 17/11/2026: an older audience, at most 2 emoji in the text (📅 on the date line, 👇 before the button) and none as bullets (use •)")
 
     # 3. language and address
@@ -108,61 +135,100 @@ def main():
         lat = [w for w in textstats.LATIN.findall('\n'.join(textstats.split(text)[0] + textstats.split(text)[3])) if w not in known]
         lat_rate = round(1000 * len(lat) / m['words'], 1)
         if lat_rate > voice['latin_per_1000']['max']:
-            fails.append(f"English words {lat_rate}/1000 words ({', '.join(sorted(set(lat))[:6])}); their {where}: up to {voice['latin_per_1000']['max']}")
+            fail('english', f"English words {lat_rate}/1000 words ({', '.join(sorted(set(lat))[:6])}); their {where}: up to {voice['latin_per_1000']['max']}")
         elif lat_rate > voice['latin_per_1000']['p90']:
-            warns.append(f"English words {lat_rate}/1000 ({', '.join(sorted(set(lat))[:6])}); most of their {where} stay under {voice['latin_per_1000']['p90']}")
+            warn('english', f"English words {lat_rate}/1000 ({', '.join(sorted(set(lat))[:6])}); most of their {where} stay under {voice['latin_per_1000']['p90']}")
         if pr['emoji'] > voice['emoji_per_1000']['max'] + 1:
-            fails.append(f"emoji {pr['emoji']}/1000 words in the club's own text; their {where}: up to {voice['emoji_per_1000']['max']}")
+            fail('emoji_rate', f"emoji {pr['emoji']}/1000 words in the club's own text; their {where}: up to {voice['emoji_per_1000']['max']}")
         elif where != 'pages' and pr['emoji'] > voice['emoji_per_1000']['p90']:
-            warns.append(f"emoji {pr['emoji']}/1000; most of their {where} stay under {voice['emoji_per_1000']['p90']}")
+            warn('emoji_rate', f"emoji {pr['emoji']}/1000; most of their {where} stay under {voice['emoji_per_1000']['p90']}")
         if pr['addr_masc_sing'] > voice['addr_masc_sing_per_1000']['max'] and pr['addr_masc_sing'] > pr['addr_plural']:
-            fails.append(f"addresses one reader (אתה/לך) {pr['addr_masc_sing']}/1000; their {where} speak to אתם "
+            fail('singular', f"addresses one reader (אתה/לך) {pr['addr_masc_sing']}/1000; their {where} speak to אתם "
                          f"({voice['addr_plural_per_1000']['median']}/1000 plural)")
         if a.type not in ('whatsapp',) and pr['addr_plural'] < voice['addr_plural_per_1000']['p10'] / 2 and m['words'] >= 150:
-            warns.append(f"hardly speaks to the reader (plural address {pr['addr_plural']}/1000; site median "
+            warn('plural_low', f"hardly speaks to the reader (plural address {pr['addr_plural']}/1000; site median "
                          f"{voice['addr_plural_per_1000']['median']})")
         if a.type in CARD_TYPES:
             # a card blurb is one sentence of 6-45 words on the site (references/short-formats.md, 1.2): measure each blurb
             for b in textstats.split(text)[0]:
                 n = len(textstats.HEB.findall(b))
                 if n > CARD_MAX + 5:
-                    fails.append(f'card blurb of {n} words; the site\'s course-card blurbs run 6-{CARD_MAX} (median 27): "{b[:40]}..."')
+                    fail('card_long', f'card blurb of {n} words; the site\'s course-card blurbs run 6-{CARD_MAX} (median 27): "{b[:40]}..."')
         elif m['sentences'] >= 5 and m['sent_len_median'] > voice['sent_len_median']['max']:
-            fails.append(f"sentences too long: median {m['sent_len_median']} words; their {where}: "
+            fail('sent_long', f"sentences too long: median {m['sent_len_median']} words; their {where}: "
                          f"{voice['sent_len_median']['min']}-{voice['sent_len_median']['max']}, most {base['sent_len_median']['p10']}-{base['sent_len_median']['p90']}")
         elif m['sentences'] >= 5 and m['sent_len_median'] > base['sent_len_median']['p90'] and a.type not in CARD_TYPES:
-            warns.append(f"sentences longer than most of their {where} (median {m['sent_len_median']}; most "
+            warn('sent_long', f"sentences longer than most of their {where} (median {m['sent_len_median']}; most "
                          f"{base['sent_len_median']['p10']}-{base['sent_len_median']['p90']})")
         if m['sentences'] >= 5 and m['sent_len_median'] < base['sent_len_median']['p10'] - 3 and a.type not in CARD_TYPES:
-            warns.append(f"sentences shorter than their {where} (median {m['sent_len_median']}; theirs "
+            warn('sent_short', f"sentences shorter than their {where} (median {m['sent_len_median']}; theirs "
                          f"{base['sent_len_median']['p10']}-{base['sent_len_median']['p90']})")
         if pr['exclaim'] > base['exclaim_per_1000']['p90'] * 1.5 + 3:
-            warns.append(f"exclamation marks {pr['exclaim']}/1000; their {where} up to {base['exclaim_per_1000']['p90']}")
+            warn('exclaim', f"exclamation marks {pr['exclaim']}/1000; their {where} up to {base['exclaim_per_1000']['p90']}")
 
     # 5. buttons and the line over them
     # The site's buttons speak in the reader's voice: "אני רוצה להצטרף!", "קדימה, קחו אותי להרשמה", "לי זה מתאים".
     reader = re.compile(r'(?<![\u0590-\u05FF])(אני|לי|אותי|שלי|בשבילי|צרפו|קחו|תרשמו|שריינו|הבנתי|כן|רוצה)(?![\u0590-\u05FF])|לחצו כאן|^ל\S+ על|^להרשמה|^להצטרפות|^הצטרפו|^הצטרפות')
     off = [b for b in m['buttons'] if not reader.search(b)]
     if off and where == 'pages':    # e-mail and WhatsApp buttons have their own style ("לכניסה לדיון הקליני ←"): lexicon.json channels
-        warns.append(f'buttons not in the reader\'s voice the site uses ("אני רוצה להצטרף!", "קדימה, קחו אותי להרשמה"): {off[:4]}')
+        warn('button_voice', f'buttons not in the reader\'s voice the site uses ("אני רוצה להצטרף!", "קדימה, קחו אותי להרשמה"): {off[:4]}')
     if a.type == 'landing' and m['buttons'] and not re.search(r'לחצו כאן', plain):
-        warns.append('a landing page here puts a "## לחצו כאן ו..." line over each button')
+        warn('landing_click_line', 'a landing page here puts a "## לחצו כאן ו..." line over each button')
     # 154 of their 190 e-mails say "לחצו כאן" on a button or link line ("לקביעת שיחת התאמה לחצו כאן ←"); a blind reader
     # caught a draft whose buttons were all neat labels (16/11/2026)
     if a.type in ('email', 'email_auto') and m['buttons'] and not re.search(r'לי?חצו כאן', text):
-        warns.append('no "לחצו כאן" on any button; most of their e-mails have one ("לקביעת שיחת התאמה לחצו כאן ←")')
+        warn('email_click', 'no "לחצו כאן" on any button; most of their e-mails have one ("לקביעת שיחת התאמה לחצו כאן ←")')
+
+    # 6. what the Rav Messer archive measured (14/12/2026): the subject line and the length of an e-mail
+    if a.type in ('email', 'email_auto'):
+        subj = subject_of(text)
+        for rule, row in RULES['subject_warn'].items():
+            if subj and re.search(row['pattern'], subj):
+                warn('subject_' + rule, f'subject "{subj[:60]}": {row["why"]}' + (f' ({row["stats"]})' if row.get('stats') else ''))
+        body = re.sub(r'^(subject|preview):.*$', '', text, flags=re.M)
+        n_body = len(textstats.HEB.findall(body))
+        limit = RULES['email_body_words'][a.type]
+        if n_body > limit:
+            eb = RULES['email_body_words']
+            warn('body_long', f'{n_body} words in the body (up to {limit}); {eb["why"]}' + (f' ({eb["stats"]})' if eb.get('stats') else ''))
+
+    # 7. an SMS (copy/2026-11-18_sms-registrants): UCS-2 parts, no emoji, the opt-out line
+    if kind == 'sms':
+        sm = RULES['sms']
+        body = '\n'.join(l for l in text.strip().splitlines() if not l.startswith('<!--')).strip()
+        n = len(body)
+        parts = 1 if n <= sm['single_chars'] else -(-n // sm['part_chars'])
+        if n > sm['max_chars']:
+            fail('sms_length', f'{n} characters = {parts} SMS parts; at most {sm["max_chars"]} (3 parts). {sm["why"]}')
+        if re.search('[\U0001F300-\U0001FAFF☀-➿⭐✅✔✨]', body):
+            fail('sms_emoji', 'emoji in an SMS')
+        if sm['optout'] not in body.splitlines()[-1] if body else True:
+            fail('sms_optout', 'the last line is not the opt-out line ("להסרה השיבו הסר")')
+        if 'https://' in body:
+            warn('sms_https', 'a link with https://')
+        if re.search(RULES['subject_warn']['price']['pattern'], body) and 'פרסומת' not in body[:20]:
+            warn('sms_promo', 'a price or discount without "פרסומת" at the start: an advertisement under the law')
 
     verdict = 'FAIL' if fails else 'PASS'
-    out = {'verdict': verdict, 'type': a.type, 'compared_with': f"{base['pages']} {where if where != 'pages' else 'pages'}", 'fails': fails, 'warns': warns,
+    fixes = {}
+    for msg in fails + warns:
+        f = RULES['fixes'].get(rule_of.get(msg, ''))
+        if f:
+            fixes[msg] = f
+    out = {'verdict': verdict, 'type': kind, 'fixes': fixes, 'compared_with': f"{base['pages']} {where if where != 'pages' else 'pages'}", 'fails': fails, 'warns': warns,
            'draft': {k: m[k] for k in ('words', 'sentences', 'sent_len_median', 'headings', 'bullets')} | {'per_1000': pr, 'buttons': m['buttons']}}
     if a.json:
         print(json.dumps(out, ensure_ascii=False, indent=1))
     else:
-        print(f'{verdict}  ({a.type}, {m["words"]} words, compared with {out["compared_with"]})')
-        for f in fails:
-            print('  FAIL', f)
-        for w in warns:
-            print('  warn', w)
+        print(f'{verdict}  ({kind}, {m["words"]} words, compared with {out["compared_with"]})')
+        for label, msgs in (('FAIL', fails), ('warn', warns)):
+            for msg in msgs:
+                print(f'  {label}', msg)
+                f = fixes.get(msg)
+                if f:
+                    print(f'       תיקון: {f["fix"]}')
+                    print(f'       לפני: «{f["before"]}»')
+                    print(f'       אחרי: «{f["after"]}»')
     sys.exit(1 if fails else 0)
 
 

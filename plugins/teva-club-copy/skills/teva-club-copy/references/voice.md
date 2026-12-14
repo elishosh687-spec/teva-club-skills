@@ -5,6 +5,16 @@ read in full, on 15/11/2026. Every quote between guillemets is exact and `script
 /herbs means https://academy.tevaclub.co.il/herbs. "N pages" = pages that have it at least once, out of 60, without
 the graduates' testimonials. The measured numbers are in `references/stats.json` (`types.voice`, and per type).
 
+## Contents
+
+- The registers: pick one before writing
+- The rules
+- Address and gender
+- Vocabulary
+- Lecturer bios and testimonials
+- Do not copy (found on the site, banned here)
+- Hooks other than the clinic scene (pick one, never stack them)
+
 ## The registers: pick one before writing
 
 The site is one voice in four temperatures. They share the core (below); they differ in heat.

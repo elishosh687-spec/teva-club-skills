@@ -7,6 +7,23 @@ buttons and short lines in `short-formats.md`. Every quote between guillemets is
 finds it in `corpus/`; " / " marks a line break, "..." a cut. Counts were made with code over the corpus; "N of 190" =
 e-mails that have it at least once. The e-mail kinds were assigned by reading each e-mail's subject, preview and opening.
 
+## Contents
+
+- At a glance: what changes outside the site
+- 1. The e-mail kinds (190)
+- 2. Subject lines and previews
+- 3. Openings
+- 4. Body
+- 5. Buttons and links
+- 6. Closings, signatures and the footer
+- 7. Automated e-mails (19)
+- 8. WhatsApp (21 template campaigns)
+- 9. Meta ads (73)
+- 10. The numbers: channels against the site
+- 11. Do not copy
+- 12. Templates
+- <event + when, under 8 words>
+
 ## At a glance: what changes outside the site
 
 - **Every e-mail is one step of a campaign.** The first symptoms-language webinar (26.02.26) got 13 e-mails in 9 days;

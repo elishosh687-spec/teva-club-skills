@@ -10,6 +10,22 @@ it is read from the club's real texts (the corpus: the academy site, and the e-m
 club sent), measured in code, and every draft is checked against the numbers of its own kind of text and then shown
 blind, beside real excerpts of that kind, to a fresh reader.
 
+## Map
+
+| Step | What | Where |
+|---|---|---|
+| 0 | One question: the catalog of text types (and, in the client copy, which engine writes) | `scripts/catalog.py`, `references/catalog.json` |
+| 1 | The facts sheet; anything not from a source is **חסר** or **לאמת:** | `facts.md` in the work folder |
+| 2 | The type's recipe, then two or three real texts of the same kind | `recipes/NN-*.md`, `scripts/examples.py` |
+| 3 | The draft | `draft.md` |
+| 4 | The gate: FAIL and warn, each with a fix line and a before/after | `scripts/check_voice.py`, `references/gate_rules.json` |
+| 5 | The blind test | `scripts/jury.py` |
+| 6 | Deliver, with the one thing I am least sure of | the chat |
+| 7 | Feedback on what the user changed | the connector or the end of the reply |
+
+The skill holds only distilled rules, the catalog and short recipes. It never holds an archive of sent messages or
+their rates: more real examples come through a script, and only its output enters the conversation.
+
 `SKILL` below is the folder that holds this SKILL.md; run the scripts from it (`python3 $SKILL/scripts/...`).
 
 ## Boundaries
@@ -29,6 +45,14 @@ blind, beside real excerpts of that kind, to a fresh reader.
 
 ## STEP 0 - What are we writing (always first)
 
+**First, one question** (AskUserQuestion where it exists, otherwise one short message with numbered options):
+"לראות את הקטלוג של סוגי הטקסט?" with the options "כן, להראות את הקטלוג (מומלץ)" and "לא, אני יודע/ת מה צריך".
+In the same question, at the start of every conversation, ask which engine writes the drafts: "לכתוב הפעם עם ChatGPT, עם ג'מיני, או עם שניהם להשוואה?" (recommend the one the user picked last time, if you know it). Ask it before anything else and keep the answer for the whole conversation (the user can switch at any time); keep it for STEP 3 and for the feedback note in STEP 7. With both, every draft is written twice, once by each, and both go through the gate.
+On "כן", run `python3 $SKILL/scripts/catalog.py list` and show the numbered list; the user answers with a number. Then
+`python3 $SKILL/scripts/catalog.py show <NN>` gives when to use it, its gate `--type`, its knobs and its recipe in
+`recipes/`. If the request already names the type plainly ("תזכורת שעה לפני", "מסרון"), skip the list and say which
+number you took.
+
 1. **The format.** Each has real texts of its own kind in the corpus, and its own numbers in the gate:
    - On the site (builds in `references/page-types.md` and `references/short-formats.md`): course landing page
      (`landing`) · webinar registration page (`webinar`) · club/membership page (`club`) · catalog card, title,
@@ -38,7 +62,8 @@ blind, beside real excerpts of that kind, to a fresh reader.
      campaign message (`whatsapp`) · Meta ad (`ad`). These run hotter than the site: short lines, emoji in most
      e-mails, a greeting by first name, "לחצו כאן" on a button in 154 of 190 e-mails. Model them on their own kind,
      never on the site pages.
-   - Something the club has never sent (a post, an SMS): the voice rules apply and the closest kind is the model.
+   - An SMS (`sms`): catalog type 04 and its recipe; the gate counts characters and parts.
+   - Something the club has never sent (a post): the voice rules apply and the closest kind is the model.
 2. **The register.** One voice, several temperatures (`references/voice.md`, "The registers"; WordPress author ids
    are in the corpus):
    - **Classic** (author 741, the 2026 course pages, build A): long sales pages, a "## לחצו כאן ו..." line over every
@@ -62,9 +87,13 @@ one fact per line, each with its source (URL, file, or "the user, <date>"). Star
 exists (`python3 $SKILL/scripts/examples.py find <topic words>` then `show <slug>`), and for an e-mail also the
 club's last e-mails on the same product (`find <topic> --type email`), then the user's brief. Prices on the site are
 drawn by JavaScript, so the corpus shows "₪" without the number: take prices from the user or the club's own
-e-mails, never from memory. Mark gaps as **חסר**.
+e-mails, never from memory. Mark gaps as **חסר**. A fact you found yourself and the user did not give (a date from an
+old e-mail, a lecturer's title from a page) goes in with **לאמת:** in front of it, and is listed at delivery.
 
 ## STEP 2 - Read the real thing before writing (never write from memory of the voice)
+
+Start with the type's recipe (`python3 $SKILL/scripts/catalog.py recipe <NN>`): its purpose, structure, length, the
+subject lines that worked and two or three real lines the club sent. Then the whole texts:
 
 ```bash
 python3 $SKILL/scripts/examples.py list --type landing            # the catalog (also webinar, club, category, lms_course,
@@ -86,7 +115,7 @@ the new product's facts.
 
 ## STEP 3 - Write
 
-**Who writes the draft:** GPT or Gemini, through the Teva Club connector's `write_copy` tool, not you. Put into one brief everything the writer needs, because it sees nothing else: what is being written and for which channel, the facts sheet, the rules that apply (from `references/voice.md`, and for an e-mail, message or ad `references/channels.md`), the format conventions below, and the two or three real texts you read in STEP 2 in full. Call it with `model` "gpt" or "gemini": ask the user which the first time in a chat, and offer the other one when they want another version. Save the answer as `draft.md`, then go on to the gate. Fix only lines that break a rule or a fact, and tell the user which lines you changed. If the connector is not available, say so and write the draft yourself.
+**Who writes the draft:** GPT or Gemini, through the Teva Club connector's `write_copy` tool, not you. Put into one brief everything the writer needs, because it sees nothing else: what is being written and for which channel, the facts sheet, the type's recipe, the rules that apply (from `references/voice.md`, and for an e-mail, message or ad `references/channels.md`), the format conventions below, and the two or three real texts you read in STEP 2 in full. Call it with `model` "gpt" or "gemini", the engine the user chose in STEP 0 (both: call it twice, with the same brief), and offer the other one when they want another version. Save the answer as `draft.md`, then go on to the gate. Fix only lines that break a rule or a fact, and tell the user which lines you changed. If the connector is not available, say so and write the draft yourself.
 
 Write the draft to `draft.md` in the work folder, in the corpus conventions so the checks can read it:
 `#`/`##`/`###` headings, `**bold**` as they bold, `[כפתור: text]` for a button, `> ` for a testimonial line,
@@ -100,8 +129,9 @@ e-mail, message or ad `references/channels.md`).
 python3 $SKILL/scripts/check_voice.py draft.md --type landing --facts facts.md
 ```
 
-`--type` is the kind of text: landing, webinar, club, category, lms_course, email, email_auto, whatsapp or ad. The
-draft is compared with the real texts of that kind. **FAIL** lists exactly what breaks the voice or the facts (a
+`--type` is the kind of text: landing, webinar, club, category, lms_course, email, email_auto, whatsapp, ad or sms
+(the catalog gives it per type). The draft is compared with the real texts of that kind. Every FAIL and warn is
+followed by a fix line (תיקון) and a before/after from `references/gate_rules.json`: apply that fix. **FAIL** lists exactly what breaks the voice or the facts (a
 phrase the club never uses, a number not in the facts, singular "אתה", English words, emoji beyond the most the club
 uses in that kind of text, sentences longer than any of theirs, a claim the club may not make). Fix only those
 lines and run it again until PASS. **warn** lines are fixed unless there is a reason, which you tell the user.
@@ -126,16 +156,19 @@ Where no fresh subagent can be started (a chat without subagents), skip this ste
 ## STEP 6 - Deliver
 
 Give the user the text in the chat, in Hebrew (for an e-mail: subject, preview, body), then one line: gate verdict,
-jury verdict, and the **חסר** list. The work folder keeps `facts.md`, `draft.md` and `jury/`. Nothing is sent or
+jury verdict, the **חסר** list and the **לאמת:** list. End with one honest line, "הדבר שאני הכי פחות בטוח בו:", naming
+the line or choice most likely to be wrong and why. The work folder keeps `facts.md`, `draft.md` and `jury/`. Nothing is sent or
 published.
 
 ## STEP 7 - Feedback to the skill (whenever the user changes the text)
 
 The skill is refined from what its users change, so every correction is worth one short note.
 - **When:** the user corrects a line of the draft for its voice, wording, structure or a rule (not a fact that was simply missing), or pastes back the version they actually sent.
-- **The note**, in Hebrew: the kind of text (`--type`), the line as written, the line as the user changed it, and why in the user's words. If the why is not clear, ask once. No names, phones or details of patients or members.
+- **The note**, in Hebrew: the kind of text (`--type`), the line as written, the line as the user changed it, and why in the user's words; the engine that wrote the draft (ChatGPT or Gemini) and whether the draft was good, in the user's words. If the why is not clear, ask once. No names, phones or details of patients or members.
 - **Show the note and ask whether to send it.** On a yes, send it with the Teva Club connector's `send_feedback` tool (kind, written, corrected, why) and tell the user it was sent.
 - If the connector is not available or fails, put the note at the end of your reply under the heading `📝 פידבק לסקיל`, so it can be found later.
+- **Which model wrote it** goes into every note: `kind` is the kind of text and the model, for example `email · gpt` or `whatsapp · gemini`.
+- **With both models:** show the two drafts side by side, marked ChatGPT and ג'מיני, and ask which is better and why. Send that answer as a note too, with `kind` like `email · השוואה`, the losing draft as written, the winning draft as corrected, and the user's reason as why.
 - One note for each correction; several corrections in one text can go in one note. Never change this skill's own files: the next version comes with the update.
 
 ## Gotchas (each one cost a run)
@@ -174,6 +207,10 @@ The skill is refined from what its users change, so every correction is worth on
 - `references/short-formats.md` - catalog cards, titles, subtitles, course descriptions, buttons
 - `references/stats.json`, `references/lexicon.json` - the measured numbers per kind, buttons, headings, phrases,
   and the channels' first lines, closings, buttons and subjects (built by code)
+- `references/catalog.json` and `scripts/catalog.py` - the 16 numbered text types; `recipes/` - one short recipe each
+- `references/gate_rules.json` - the gate's data rules (banned words, subject lines, lengths, SMS) and a fix line for
+  every FAIL and warn
 - `scripts/examples.py` (read), `scripts/check_voice.py` and `scripts/jury.py` (check), `scripts/textstats.py` (shared)
+- `scripts/selftest.py` (the gate still tells good from bad), `scripts/doctor.py` (is this install complete)
 - `tests/generic/` - texts in generic AI Hebrew that the gate must reject
 - `examples/` - worked examples: facts, draft, gate and jury results

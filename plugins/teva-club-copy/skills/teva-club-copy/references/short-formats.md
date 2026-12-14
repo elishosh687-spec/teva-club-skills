@@ -2,6 +2,24 @@
 
 Read from the academy corpus on 15/11/2026 (`corpus/`, the home page carries the full catalog of 71 cards). Every quote between guillemets is exact and `scripts/check.py` finds it in the corpus; " / " between quotes marks a line break on the page. For the long pages see `page-types.md`; for the sentence-level voice, `voice.md`.
 
+## Contents
+
+- 1. Catalog card blurb
+- 2. Titles
+- 3. Subtitles / taglines
+- הזמנה לוובינר
+- <title>
+- <subtitle: "וובינר <עומק|מקצועי> ל<מטפלים...> ש..." or an angle>
+- יום <weekday> | DD.MM.YY | בשעה 20:00 | בזום
+- <logistics, pipe-separated>
+- לחצו כאן ו<verb>
+- 4. LMS course page description (`A/courses/<slug>`, 62 pages)
+- 5. Price lines
+- 6. Buttons
+- 7. Home page, section labels and short member notices
+- 8. Templates (fill-in patterns, each with 2 real examples)
+- לחצו כאן ו{הצטרפו|הפכו|התקדמו|גלו|למדו|שדרגו} {object in club voice, plural}
+
 Base URL `A = https://academy.tevaclub.co.il`. Counts come from scripts run over the corpus (crawl 2026-11-15).
 
 **How the catalog was rebuilt.** The category pages were de-duplicated line by line, so most cards there look empty. The home page (`A/`) renders the full catalog (71 cards in 4 sections), so card counts below come from home, with category pages and `data/site/catalog.json` used as a cross-check. They agree: the 16 specialization-module cards (8 "מערכת העיכול: ..." and 8 "בריאות האישה ...") have no blurb, lecturer, hours or lessons in either source, so they really are title-only cards.
