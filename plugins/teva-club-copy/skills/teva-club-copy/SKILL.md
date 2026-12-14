@@ -86,6 +86,8 @@ the new product's facts.
 
 ## STEP 3 - Write
 
+**Who writes the draft:** GPT or Gemini, through the Teva Club connector's `write_copy` tool, not you. Put into one brief everything the writer needs, because it sees nothing else: what is being written and for which channel, the facts sheet, the rules that apply (from `references/voice.md`, and for an e-mail, message or ad `references/channels.md`), the format conventions below, and the two or three real texts you read in STEP 2 in full. Call it with `model` "gpt" or "gemini": ask the user which the first time in a chat, and offer the other one when they want another version. Save the answer as `draft.md`, then go on to the gate. Fix only lines that break a rule or a fact, and tell the user which lines you changed. If the connector is not available, say so and write the draft yourself.
+
 Write the draft to `draft.md` in the work folder, in the corpus conventions so the checks can read it:
 `#`/`##`/`###` headings, `**bold**` as they bold, `[כפתור: text]` for a button, `> ` for a testimonial line,
 `- ` for bullets, `[שם פרטי]` for the first-name merge tag. An e-mail starts with two lines, `subject: ...` and
@@ -132,7 +134,8 @@ published.
 The skill is refined from what its users change, so every correction is worth one short note.
 - **When:** the user corrects a line of the draft for its voice, wording, structure or a rule (not a fact that was simply missing), or pastes back the version they actually sent.
 - **The note**, in Hebrew: the kind of text (`--type`), the line as written, the line as the user changed it, and why in the user's words. If the why is not clear, ask once. No names, phones or details of patients or members.
-- **Show the note and ask whether to send it.** On a yes, write it to `feedback.md` in the work folder and run `gh issue create -R elishosh687-spec/teva-club-skills --label feedback --title "<kind>: <a few words>" --body-file feedback.md`. If `gh` is missing or fails, append the note to `~/teva-club-copy-feedback.md` and tell the user to send that file to whoever maintains the skill.
+- **Show the note and ask whether to send it.** On a yes, send it with the Teva Club connector's `send_feedback` tool (kind, written, corrected, why) and tell the user it was sent.
+- If the connector is not available or fails, put the note at the end of your reply under the heading `📝 פידבק לסקיל`, so it can be found later.
 - One note for each correction; several corrections in one text can go in one note. Never change this skill's own files: the next version comes with the update.
 
 ## Gotchas (each one cost a run)
