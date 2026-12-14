@@ -1,0 +1,1833 @@
+{
+ "built_from": {
+  "crawl_date": "2026-11-15",
+  "pages": 494,
+  "corpus_hash": "92cf7795ba65"
+ },
+ "types": {
+  "home": {
+   "pages": 1,
+   "words_median": 2209.0,
+   "sent_len_median": {
+    "p10": 5.0,
+    "median": 5.0,
+    "p90": 5.0,
+    "min": 5,
+    "max": 5
+   },
+   "sent_len_mean": {
+    "p10": 7.5,
+    "median": 7.5,
+    "p90": 7.5,
+    "min": 7.5,
+    "max": 7.5
+   },
+   "line_len_median": {
+    "p10": 5.0,
+    "median": 5.0,
+    "p90": 5.0,
+    "min": 5,
+    "max": 5
+   },
+   "exclaim_per_1000": {
+    "p10": 3.6,
+    "median": 3.6,
+    "p90": 3.6,
+    "max": 3.6
+   },
+   "question_per_1000": {
+    "p10": 13.1,
+    "median": 13.1,
+    "p90": 13.1,
+    "max": 13.1
+   },
+   "ellipsis_per_1000": {
+    "p10": 0.0,
+    "median": 0.0,
+    "p90": 0.0,
+    "max": 0.0
+   },
+   "emoji_per_1000": {
+    "p10": 1.4,
+    "median": 1.4,
+    "p90": 1.4,
+    "max": 1.4
+   },
+   "latin_per_1000": {
+    "p10": 4.1,
+    "median": 4.1,
+    "p90": 4.1,
+    "max": 4.1
+   },
+   "bold_per_1000": {
+    "p10": 0.0,
+    "median": 0.0,
+    "p90": 0.0,
+    "max": 0.0
+   },
+   "en_dash_per_1000": {
+    "p10": 1.4,
+    "median": 1.4,
+    "p90": 1.4,
+    "max": 1.4
+   },
+   "hyphen_dash_per_1000": {
+    "p10": 4.1,
+    "median": 4.1,
+    "p90": 4.1,
+    "max": 4.1
+   },
+   "colon_line_end_per_1000": {
+    "p10": 0.9,
+    "median": 0.9,
+    "p90": 0.9,
+    "max": 0.9
+   },
+   "we_per_1000": {
+    "p10": 4.1,
+    "median": 4.1,
+    "p90": 4.1,
+    "max": 4.1
+   },
+   "first_sing_per_1000": {
+    "p10": 0.0,
+    "median": 0.0,
+    "p90": 0.0,
+    "max": 0.0
+   },
+   "addr_plural_per_1000": {
+    "p10": 9.5,
+    "median": 9.5,
+    "p90": 9.5,
+    "max": 9.5
+   },
+   "addr_masc_sing_per_1000": {
+    "p10": 5.0,
+    "median": 5.0,
+    "p90": 5.0,
+    "max": 5.0
+   },
+   "addr_slash_per_1000": {
+    "p10": 0.0,
+    "median": 0.0,
+    "p90": 0.0,
+    "max": 0.0
+   },
+   "quote_marks": {
+    "gershayim": 0,
+    "ascii": 22,
+    "curly": 2
+   }
+  },
+  "voice": {
+   "pages": 75,
+   "words_median": 695.0,
+   "sent_len_median": {
+    "p10": 0.0,
+    "median": 8.0,
+    "p90": 14.6,
+    "min": 0,
+    "max": 17
+   },
+   "sent_len_mean": {
+    "p10": 0.0,
+    "median": 8.8,
+    "p90": 14.4,
+    "min": 0.0,
+    "max": 16.3
+   },
+   "line_len_median": {
+    "p10": 0.0,
+    "median": 7.0,
+    "p90": 13.6,
+    "min": 0,
+    "max": 18
+   },
+   "exclaim_per_1000": {
+    "p10": 0.0,
+    "median": 1.3,
+    "p90": 6.1,
+    "max": 15.4
+   },
+   "question_per_1000": {
+    "p10": 0.0,
+    "median": 4.4,
+    "p90": 15.8,
+    "max": 35.1
+   },
+   "ellipsis_per_1000": {
+    "p10": 0.0,
+    "median": 0.0,
+    "p90": 1.6,
+    "max": 3.9
+   },
+   "emoji_per_1000": {
+    "p10": 0.0,
+    "median": 0.0,
+    "p90": 0.4,
+    "max": 20.5
+   },
+   "latin_per_1000": {
+    "p10": 0.0,
+    "median": 4.0,
+    "p90": 13.8,
+    "max": 229.9
+   },
+   "bold_per_1000": {
+    "p10": 0.0,
+    "median": 38.1,
+    "p90": 59.8,
+    "max": 116.6
+   },
+   "en_dash_per_1000": {
+    "p10": 0.0,
+    "median": 2.6,
+    "p90": 9.4,
+    "max": 21.9
+   },
+   "hyphen_dash_per_1000": {
+    "p10": 0.0,
+    "median": 1.9,
+    "p90": 8.7,
+    "max": 13.0
+   },
+   "colon_line_end_per_1000": {
+    "p10": 0.0,
+    "median": 3.5,
+    "p90": 8.0,
+    "max": 17.2
+   },
+   "we_per_1000": {
+    "p10": 0.0,
+    "median": 1.9,
+    "p90": 8.6,
+    "max": 16.8
+   },
+   "first_sing_per_1000": {
+    "p10": 0.0,
+    "median": 0.6,
+    "p90": 4.1,
+    "max": 6.3
+   },
+   "addr_plural_per_1000": {
+    "p10": 0.0,
+    "median": 20.7,
+    "p90": 33.9,
+    "max": 52.2
+   },
+   "addr_masc_sing_per_1000": {
+    "p10": 0.0,
+    "median": 2.5,
+    "p90": 7.4,
+    "max": 19.1
+   },
+   "addr_slash_per_1000": {
+    "p10": 0.0,
+    "median": 0.0,
+    "p90": 0.4,
+    "max": 6.8
+   },
+   "quote_marks": {
+    "gershayim": 227,
+    "ascii": 250,
+    "curly": 202
+   }
+  },
+  "landing": {
+   "pages": 42,
+   "words_median": 951.5,
+   "sent_len_median": {
+    "p10": 5.1,
+    "median": 9.0,
+    "p90": 15.0,
+    "min": 5,
+    "max": 17
+   },
+   "sent_len_mean": {
+    "p10": 7.2,
+    "median": 10.3,
+    "p90": 15.2,
+    "min": 5.8,
+    "max": 16.3
+   },
+   "line_len_median": {
+    "p10": 4.1,
+    "median": 7.5,
+    "p90": 14.9,
+    "min": 0,
+    "max": 18
+   },
+   "exclaim_per_1000": {
+    "p10": 0.5,
+    "median": 1.4,
+    "p90": 4.2,
+    "max": 15.4
+   },
+   "question_per_1000": {
+    "p10": 0.7,
+    "median": 5.0,
+    "p90": 11.1,
+    "max": 33.3
+   },
+   "ellipsis_per_1000": {
+    "p10": 0.0,
+    "median": 0.0,
+    "p90": 1.2,
+    "max": 3.9
+   },
+   "emoji_per_1000": {
+    "p10": 0.0,
+    "median": 0.0,
+    "p90": 0.0,
+    "max": 0.6
+   },
+   "latin_per_1000": {
+    "p10": 0.6,
+    "median": 4.0,
+    "p90": 12.9,
+    "max": 51.6
+   },
+   "bold_per_1000": {
+    "p10": 12.6,
+    "median": 48.3,
+    "p90": 63.7,
+    "max": 116.6
+   },
+   "en_dash_per_1000": {
+    "p10": 1.9,
+    "median": 4.4,
+    "p90": 10.2,
+    "max": 12.8
+   },
+   "hyphen_dash_per_1000": {
+    "p10": 0.0,
+    "median": 2.3,
+    "p90": 8.6,
+    "max": 13.0
+   },
+   "colon_line_end_per_1000": {
+    "p10": 2.0,
+    "median": 4.5,
+    "p90": 7.0,
+    "max": 9.7
+   },
+   "we_per_1000": {
+    "p10": 0.5,
+    "median": 2.5,
+    "p90": 9.0,
+    "max": 13.0
+   },
+   "first_sing_per_1000": {
+    "p10": 0.0,
+    "median": 1.4,
+    "p90": 3.0,
+    "max": 5.1
+   },
+   "addr_plural_per_1000": {
+    "p10": 15.7,
+    "median": 26.1,
+    "p90": 35.3,
+    "max": 52.2
+   },
+   "addr_masc_sing_per_1000": {
+    "p10": 0.6,
+    "median": 3.5,
+    "p90": 7.1,
+    "max": 19.1
+   },
+   "addr_slash_per_1000": {
+    "p10": 0.0,
+    "median": 0.0,
+    "p90": 0.0,
+    "max": 1.0
+   },
+   "quote_marks": {
+    "gershayim": 199,
+    "ascii": 102,
+    "curly": 151
+   }
+  },
+  "lms_course": {
+   "pages": 62,
+   "words_median": 251.5,
+   "sent_len_median": {
+    "p10": 4.0,
+    "median": 6.0,
+    "p90": 9.0,
+    "min": 3,
+    "max": 14
+   },
+   "sent_len_mean": {
+    "p10": 7.8,
+    "median": 9.5,
+    "p90": 11.1,
+    "min": 6.8,
+    "max": 15.5
+   },
+   "line_len_median": {
+    "p10": 3.0,
+    "median": 6.0,
+    "p90": 8.0,
+    "min": 1,
+    "max": 10
+   },
+   "exclaim_per_1000": {
+    "p10": 0.0,
+    "median": 0.0,
+    "p90": 0.0,
+    "max": 14.6
+   },
+   "question_per_1000": {
+    "p10": 0.0,
+    "median": 0.0,
+    "p90": 17.9,
+    "max": 58.8
+   },
+   "ellipsis_per_1000": {
+    "p10": 0.0,
+    "median": 0.0,
+    "p90": 0.0,
+    "max": 0.0
+   },
+   "emoji_per_1000": {
+    "p10": 0.0,
+    "median": 0.0,
+    "p90": 0.0,
+    "max": 9.0
+   },
+   "latin_per_1000": {
+    "p10": 0.0,
+    "median": 0.0,
+    "p90": 14.0,
+    "max": 24.9
+   },
+   "bold_per_1000": {
+    "p10": 0.0,
+    "median": 2.1,
+    "p90": 9.8,
+    "max": 26.3
+   },
+   "en_dash_per_1000": {
+    "p10": 0.0,
+    "median": 41.0,
+    "p90": 80.9,
+    "max": 247.4
+   },
+   "hyphen_dash_per_1000": {
+    "p10": 0.0,
+    "median": 3.0,
+    "p90": 24.1,
+    "max": 67.7
+   },
+   "colon_line_end_per_1000": {
+    "p10": 0.0,
+    "median": 0.0,
+    "p90": 0.0,
+    "max": 12.0
+   },
+   "we_per_1000": {
+    "p10": 0.0,
+    "median": 0.0,
+    "p90": 5.7,
+    "max": 11.9
+   },
+   "first_sing_per_1000": {
+    "p10": 0.0,
+    "median": 0.0,
+    "p90": 0.0,
+    "max": 12.2
+   },
+   "addr_plural_per_1000": {
+    "p10": 0.0,
+    "median": 0.0,
+    "p90": 6.5,
+    "max": 29.2
+   },
+   "addr_masc_sing_per_1000": {
+    "p10": 43.1,
+    "median": 72.3,
+    "p90": 91.7,
+    "max": 114.9
+   },
+   "addr_slash_per_1000": {
+    "p10": 0.0,
+    "median": 0.0,
+    "p90": 0.0,
+    "max": 0.0
+   },
+   "quote_marks": {
+    "gershayim": 0,
+    "ascii": 24,
+    "curly": 16
+   }
+  },
+  "product": {
+   "pages": 40,
+   "words_median": 41.5,
+   "sent_len_median": {
+    "p10": 5.0,
+    "median": 7.0,
+    "p90": 8.0,
+    "min": 4,
+    "max": 9
+   },
+   "sent_len_mean": {
+    "p10": 5.7,
+    "median": 6.3,
+    "p90": 7.2,
+    "min": 5.0,
+    "max": 7.7
+   },
+   "line_len_median": {
+    "p10": 4.0,
+    "median": 5.0,
+    "p90": 7.0,
+    "min": 4,
+    "max": 9
+   },
+   "exclaim_per_1000": {
+    "p10": 0.0,
+    "median": 0.0,
+    "p90": 0.0,
+    "max": 0.0
+   },
+   "question_per_1000": {
+    "p10": 0.0,
+    "median": 0.0,
+    "p90": 48.9,
+    "max": 153.8
+   },
+   "ellipsis_per_1000": {
+    "p10": 0.0,
+    "median": 0.0,
+    "p90": 0.0,
+    "max": 0.0
+   },
+   "emoji_per_1000": {
+    "p10": 0.0,
+    "median": 0.0,
+    "p90": 0.0,
+    "max": 0.0
+   },
+   "latin_per_1000": {
+    "p10": 182.7,
+    "median": 242.2,
+    "p90": 293.4,
+    "max": 315.8
+   },
+   "bold_per_1000": {
+    "p10": 75.0,
+    "median": 93.0,
+    "p90": 102.6,
+    "max": 105.3
+   },
+   "en_dash_per_1000": {
+    "p10": 0.0,
+    "median": 0.0,
+    "p90": 46.3,
+    "max": 97.6
+   },
+   "hyphen_dash_per_1000": {
+    "p10": 0.0,
+    "median": 0.0,
+    "p90": 0.0,
+    "max": 0.0
+   },
+   "colon_line_end_per_1000": {
+    "p10": 0.0,
+    "median": 0.0,
+    "p90": 0.0,
+    "max": 0.0
+   },
+   "we_per_1000": {
+    "p10": 0.0,
+    "median": 0.0,
+    "p90": 0.0,
+    "max": 73.2
+   },
+   "first_sing_per_1000": {
+    "p10": 0.0,
+    "median": 0.0,
+    "p90": 0.0,
+    "max": 0.0
+   },
+   "addr_plural_per_1000": {
+    "p10": 0.0,
+    "median": 0.0,
+    "p90": 0.0,
+    "max": 0.0
+   },
+   "addr_masc_sing_per_1000": {
+    "p10": 0.0,
+    "median": 0.0,
+    "p90": 25.1,
+    "max": 61.2
+   },
+   "addr_slash_per_1000": {
+    "p10": 0.0,
+    "median": 0.0,
+    "p90": 0.0,
+    "max": 0.0
+   },
+   "quote_marks": {
+    "gershayim": 0,
+    "ascii": 0,
+    "curly": 80
+   }
+  },
+  "club": {
+   "pages": 4,
+   "words_median": 1038.0,
+   "sent_len_median": {
+    "p10": 6.3,
+    "median": 7.5,
+    "p90": 8.7,
+    "min": 6,
+    "max": 9
+   },
+   "sent_len_mean": {
+    "p10": 7.8,
+    "median": 9.2,
+    "p90": 10.8,
+    "min": 7.7,
+    "max": 11.0
+   },
+   "line_len_median": {
+    "p10": 1.8,
+    "median": 7.0,
+    "p90": 9.4,
+    "min": 0,
+    "max": 10
+   },
+   "exclaim_per_1000": {
+    "p10": 0.8,
+    "median": 3.1,
+    "p90": 4.0,
+    "max": 4.2
+   },
+   "question_per_1000": {
+    "p10": 2.2,
+    "median": 3.9,
+    "p90": 4.3,
+    "max": 4.4
+   },
+   "ellipsis_per_1000": {
+    "p10": 0.4,
+    "median": 1.5,
+    "p90": 2.0,
+    "max": 2.1
+   },
+   "emoji_per_1000": {
+    "p10": 0.0,
+    "median": 0.0,
+    "p90": 1.5,
+    "max": 2.1
+   },
+   "latin_per_1000": {
+    "p10": 9.8,
+    "median": 14.9,
+    "p90": 165.7,
+    "max": 229.9
+   },
+   "bold_per_1000": {
+    "p10": 14.0,
+    "median": 29.0,
+    "p90": 54.7,
+    "max": 60.0
+   },
+   "en_dash_per_1000": {
+    "p10": 3.1,
+    "median": 7.2,
+    "p90": 8.5,
+    "max": 8.7
+   },
+   "hyphen_dash_per_1000": {
+    "p10": 1.1,
+    "median": 5.6,
+    "p90": 11.4,
+    "max": 12.2
+   },
+   "colon_line_end_per_1000": {
+    "p10": 2.4,
+    "median": 3.4,
+    "p90": 9.7,
+    "max": 12.4
+   },
+   "we_per_1000": {
+    "p10": 0.8,
+    "median": 3.6,
+    "p90": 5.1,
+    "max": 5.3
+   },
+   "first_sing_per_1000": {
+    "p10": 0.0,
+    "median": 0.4,
+    "p90": 0.9,
+    "max": 0.9
+   },
+   "addr_plural_per_1000": {
+    "p10": 10.9,
+    "median": 16.5,
+    "p90": 24.2,
+    "max": 26.4
+   },
+   "addr_masc_sing_per_1000": {
+    "p10": 1.1,
+    "median": 3.5,
+    "p90": 6.0,
+    "max": 6.3
+   },
+   "addr_slash_per_1000": {
+    "p10": 0.0,
+    "median": 0.0,
+    "p90": 0.0,
+    "max": 0.0
+   },
+   "quote_marks": {
+    "gershayim": 5,
+    "ascii": 18,
+    "curly": 17
+   }
+  },
+  "webinar": {
+   "pages": 8,
+   "words_median": 450.5,
+   "sent_len_median": {
+    "p10": 6.7,
+    "median": 7.5,
+    "p90": 12.2,
+    "min": 6,
+    "max": 15
+   },
+   "sent_len_mean": {
+    "p10": 6.2,
+    "median": 9.1,
+    "p90": 12.4,
+    "min": 5.4,
+    "max": 14.3
+   },
+   "line_len_median": {
+    "p10": 6.7,
+    "median": 8.0,
+    "p90": 12.2,
+    "min": 6,
+    "max": 15
+   },
+   "exclaim_per_1000": {
+    "p10": 0.0,
+    "median": 1.0,
+    "p90": 9.8,
+    "max": 10.1
+   },
+   "question_per_1000": {
+    "p10": 5.5,
+    "median": 8.0,
+    "p90": 17.5,
+    "max": 25.2
+   },
+   "ellipsis_per_1000": {
+    "p10": 0.0,
+    "median": 0.0,
+    "p90": 0.7,
+    "max": 2.4
+   },
+   "emoji_per_1000": {
+    "p10": 0.0,
+    "median": 0.0,
+    "p90": 0.0,
+    "max": 0.0
+   },
+   "latin_per_1000": {
+    "p10": 0.0,
+    "median": 4.5,
+    "p90": 13.1,
+    "max": 21.8
+   },
+   "bold_per_1000": {
+    "p10": 12.9,
+    "median": 31.1,
+    "p90": 53.0,
+    "max": 59.6
+   },
+   "en_dash_per_1000": {
+    "p10": 0.0,
+    "median": 2.5,
+    "p90": 15.0,
+    "max": 21.9
+   },
+   "hyphen_dash_per_1000": {
+    "p10": 0.0,
+    "median": 0.0,
+    "p90": 2.7,
+    "max": 3.1
+   },
+   "colon_line_end_per_1000": {
+    "p10": 2.4,
+    "median": 5.5,
+    "p90": 10.9,
+    "max": 14.3
+   },
+   "we_per_1000": {
+    "p10": 0.0,
+    "median": 0.0,
+    "p90": 10.8,
+    "max": 14.0
+   },
+   "first_sing_per_1000": {
+    "p10": 0.0,
+    "median": 1.2,
+    "p90": 5.3,
+    "max": 6.3
+   },
+   "addr_plural_per_1000": {
+    "p10": 12.8,
+    "median": 22.9,
+    "p90": 33.0,
+    "max": 45.0
+   },
+   "addr_masc_sing_per_1000": {
+    "p10": 0.0,
+    "median": 0.0,
+    "p90": 13.2,
+    "max": 14.6
+   },
+   "addr_slash_per_1000": {
+    "p10": 0.0,
+    "median": 0.0,
+    "p90": 4.7,
+    "max": 6.3
+   },
+   "quote_marks": {
+    "gershayim": 14,
+    "ascii": 5,
+    "curly": 31
+   }
+  },
+  "legal": {
+   "pages": 3,
+   "words_median": 177.0,
+   "sent_len_median": {
+    "p10": 7.4,
+    "median": 9.0,
+    "p90": 9.0,
+    "min": 7,
+    "max": 9
+   },
+   "sent_len_mean": {
+    "p10": 8.0,
+    "median": 11.4,
+    "p90": 11.4,
+    "min": 7.1,
+    "max": 11.4
+   },
+   "line_len_median": {
+    "p10": 7.0,
+    "median": 7.0,
+    "p90": 9.4,
+    "min": 7,
+    "max": 10
+   },
+   "exclaim_per_1000": {
+    "p10": 0.0,
+    "median": 0.0,
+    "p90": 4.5,
+    "max": 5.6
+   },
+   "question_per_1000": {
+    "p10": 0.0,
+    "median": 0.0,
+    "p90": 4.5,
+    "max": 5.6
+   },
+   "ellipsis_per_1000": {
+    "p10": 0.0,
+    "median": 0.0,
+    "p90": 0.0,
+    "max": 0.0
+   },
+   "emoji_per_1000": {
+    "p10": 0.0,
+    "median": 0.0,
+    "p90": 0.0,
+    "max": 0.0
+   },
+   "latin_per_1000": {
+    "p10": 9.6,
+    "median": 22.6,
+    "p90": 28.4,
+    "max": 29.8
+   },
+   "bold_per_1000": {
+    "p10": 3.7,
+    "median": 11.3,
+    "p90": 37.5,
+    "max": 44.0
+   },
+   "en_dash_per_1000": {
+    "p10": 0.0,
+    "median": 0.0,
+    "p90": 5.0,
+    "max": 6.3
+   },
+   "hyphen_dash_per_1000": {
+    "p10": 0.0,
+    "median": 0.0,
+    "p90": 0.0,
+    "max": 0.0
+   },
+   "colon_line_end_per_1000": {
+    "p10": 5.4,
+    "median": 5.6,
+    "p90": 36.3,
+    "max": 44.0
+   },
+   "we_per_1000": {
+    "p10": 0.0,
+    "median": 0.0,
+    "p90": 22.6,
+    "max": 28.2
+   },
+   "first_sing_per_1000": {
+    "p10": 0.0,
+    "median": 0.0,
+    "p90": 0.0,
+    "max": 0.0
+   },
+   "addr_plural_per_1000": {
+    "p10": 0.0,
+    "median": 0.0,
+    "p90": 1.4,
+    "max": 1.8
+   },
+   "addr_masc_sing_per_1000": {
+    "p10": 0.0,
+    "median": 0.0,
+    "p90": 4.2,
+    "max": 5.3
+   },
+   "addr_slash_per_1000": {
+    "p10": 0.0,
+    "median": 0.0,
+    "p90": 0.0,
+    "max": 0.0
+   },
+   "quote_marks": {
+    "gershayim": 0,
+    "ascii": 0,
+    "curly": 10
+   }
+  },
+  "about": {
+   "pages": 1,
+   "words_median": 153.0,
+   "sent_len_median": {
+    "p10": 16.0,
+    "median": 16.0,
+    "p90": 16.0,
+    "min": 16,
+    "max": 16
+   },
+   "sent_len_mean": {
+    "p10": 14.6,
+    "median": 14.6,
+    "p90": 14.6,
+    "min": 14.6,
+    "max": 14.6
+   },
+   "line_len_median": {
+    "p10": 16.0,
+    "median": 16.0,
+    "p90": 16.0,
+    "min": 16,
+    "max": 16
+   },
+   "exclaim_per_1000": {
+    "p10": 0.0,
+    "median": 0.0,
+    "p90": 0.0,
+    "max": 0.0
+   },
+   "question_per_1000": {
+    "p10": 0.0,
+    "median": 0.0,
+    "p90": 0.0,
+    "max": 0.0
+   },
+   "ellipsis_per_1000": {
+    "p10": 0.0,
+    "median": 0.0,
+    "p90": 0.0,
+    "max": 0.0
+   },
+   "emoji_per_1000": {
+    "p10": 0.0,
+    "median": 0.0,
+    "p90": 0.0,
+    "max": 0.0
+   },
+   "latin_per_1000": {
+    "p10": 0.0,
+    "median": 0.0,
+    "p90": 0.0,
+    "max": 0.0
+   },
+   "bold_per_1000": {
+    "p10": 19.6,
+    "median": 19.6,
+    "p90": 19.6,
+    "max": 19.6
+   },
+   "en_dash_per_1000": {
+    "p10": 0.0,
+    "median": 0.0,
+    "p90": 0.0,
+    "max": 0.0
+   },
+   "hyphen_dash_per_1000": {
+    "p10": 0.0,
+    "median": 0.0,
+    "p90": 0.0,
+    "max": 0.0
+   },
+   "colon_line_end_per_1000": {
+    "p10": 0.0,
+    "median": 0.0,
+    "p90": 0.0,
+    "max": 0.0
+   },
+   "we_per_1000": {
+    "p10": 6.5,
+    "median": 6.5,
+    "p90": 6.5,
+    "max": 6.5
+   },
+   "first_sing_per_1000": {
+    "p10": 0.0,
+    "median": 0.0,
+    "p90": 0.0,
+    "max": 0.0
+   },
+   "addr_plural_per_1000": {
+    "p10": 0.0,
+    "median": 0.0,
+    "p90": 0.0,
+    "max": 0.0
+   },
+   "addr_masc_sing_per_1000": {
+    "p10": 0.0,
+    "median": 0.0,
+    "p90": 0.0,
+    "max": 0.0
+   },
+   "addr_slash_per_1000": {
+    "p10": 0.0,
+    "median": 0.0,
+    "p90": 0.0,
+    "max": 0.0
+   },
+   "quote_marks": {
+    "gershayim": 0,
+    "ascii": 0,
+    "curly": 0
+   }
+  },
+  "category": {
+   "pages": 20,
+   "words_median": 208.0,
+   "sent_len_median": {
+    "p10": 0.0,
+    "median": 0.0,
+    "p90": 8.0,
+    "min": 0,
+    "max": 9
+   },
+   "sent_len_mean": {
+    "p10": 0.0,
+    "median": 0.0,
+    "p90": 8.5,
+    "min": 0.0,
+    "max": 10.4
+   },
+   "line_len_median": {
+    "p10": 0.0,
+    "median": 0.0,
+    "p90": 7.1,
+    "min": 0,
+    "max": 8
+   },
+   "exclaim_per_1000": {
+    "p10": 0.0,
+    "median": 0.0,
+    "p90": 3.7,
+    "max": 10.9
+   },
+   "question_per_1000": {
+    "p10": 0.0,
+    "median": 0.0,
+    "p90": 32.5,
+    "max": 35.1
+   },
+   "ellipsis_per_1000": {
+    "p10": 0.0,
+    "median": 0.0,
+    "p90": 0.0,
+    "max": 0.0
+   },
+   "emoji_per_1000": {
+    "p10": 0.0,
+    "median": 0.0,
+    "p90": 0.0,
+    "max": 7.2
+   },
+   "latin_per_1000": {
+    "p10": 0.0,
+    "median": 0.0,
+    "p90": 0.6,
+    "max": 9.6
+   },
+   "bold_per_1000": {
+    "p10": 0.0,
+    "median": 0.0,
+    "p90": 0.0,
+    "max": 0.0
+   },
+   "en_dash_per_1000": {
+    "p10": 0.0,
+    "median": 0.0,
+    "p90": 8.1,
+    "max": 8.1
+   },
+   "hyphen_dash_per_1000": {
+    "p10": 0.0,
+    "median": 0.0,
+    "p90": 3.5,
+    "max": 6.9
+   },
+   "colon_line_end_per_1000": {
+    "p10": 0.0,
+    "median": 0.0,
+    "p90": 0.2,
+    "max": 2.4
+   },
+   "we_per_1000": {
+    "p10": 0.0,
+    "median": 0.0,
+    "p90": 1.3,
+    "max": 16.8
+   },
+   "first_sing_per_1000": {
+    "p10": 0.0,
+    "median": 0.0,
+    "p90": 0.0,
+    "max": 0.0
+   },
+   "addr_plural_per_1000": {
+    "p10": 0.0,
+    "median": 0.0,
+    "p90": 6.3,
+    "max": 20.1
+   },
+   "addr_masc_sing_per_1000": {
+    "p10": 0.0,
+    "median": 3.4,
+    "p90": 8.3,
+    "max": 10.9
+   },
+   "addr_slash_per_1000": {
+    "p10": 0.0,
+    "median": 0.0,
+    "p90": 0.0,
+    "max": 0.0
+   },
+   "quote_marks": {
+    "gershayim": 0,
+    "ascii": 21,
+    "curly": 0
+   }
+  },
+  "ravpage": {
+   "pages": 8,
+   "words_median": 955.0,
+   "sent_len_median": {
+    "p10": 5.0,
+    "median": 5.5,
+    "p90": 8.2,
+    "min": 5,
+    "max": 11
+   },
+   "sent_len_mean": {
+    "p10": 6.1,
+    "median": 6.9,
+    "p90": 9.7,
+    "min": 5.5,
+    "max": 13.1
+   },
+   "line_len_median": {
+    "p10": 4.7,
+    "median": 5.5,
+    "p90": 7.0,
+    "min": 4,
+    "max": 7
+   },
+   "exclaim_per_1000": {
+    "p10": 1.4,
+    "median": 6.8,
+    "p90": 26.3,
+    "max": 26.3
+   },
+   "question_per_1000": {
+    "p10": 3.9,
+    "median": 7.8,
+    "p90": 14.4,
+    "max": 17.1
+   },
+   "ellipsis_per_1000": {
+    "p10": 0.0,
+    "median": 0.1,
+    "p90": 1.5,
+    "max": 1.6
+   },
+   "emoji_per_1000": {
+    "p10": 0.0,
+    "median": 0.6,
+    "p90": 12.4,
+    "max": 20.5
+   },
+   "latin_per_1000": {
+    "p10": 3.6,
+    "median": 10.0,
+    "p90": 65.8,
+    "max": 65.8
+   },
+   "bold_per_1000": {
+    "p10": 0.0,
+    "median": 0.0,
+    "p90": 0.3,
+    "max": 0.9
+   },
+   "en_dash_per_1000": {
+    "p10": 0.0,
+    "median": 0.9,
+    "p90": 2.4,
+    "max": 2.5
+   },
+   "hyphen_dash_per_1000": {
+    "p10": 0.0,
+    "median": 5.8,
+    "p90": 9.7,
+    "max": 12.0
+   },
+   "colon_line_end_per_1000": {
+    "p10": 0.0,
+    "median": 3.4,
+    "p90": 14.7,
+    "max": 17.2
+   },
+   "we_per_1000": {
+    "p10": 0.0,
+    "median": 3.8,
+    "p90": 6.3,
+    "max": 6.8
+   },
+   "first_sing_per_1000": {
+    "p10": 0.0,
+    "median": 1.2,
+    "p90": 4.5,
+    "max": 4.6
+   },
+   "addr_plural_per_1000": {
+    "p10": 0.0,
+    "median": 12.0,
+    "p90": 17.8,
+    "max": 19.3
+   },
+   "addr_masc_sing_per_1000": {
+    "p10": 1.5,
+    "median": 2.1,
+    "p90": 13.2,
+    "max": 13.2
+   },
+   "addr_slash_per_1000": {
+    "p10": 0.0,
+    "median": 0.0,
+    "p90": 3.8,
+    "max": 6.8
+   },
+   "quote_marks": {
+    "gershayim": 9,
+    "ascii": 82,
+    "curly": 1
+   }
+  },
+  "lesson": {
+   "pages": 2,
+   "words_median": 72.5,
+   "sent_len_median": {
+    "p10": 9.4,
+    "median": 11.0,
+    "p90": 12.6,
+    "min": 9,
+    "max": 13
+   },
+   "sent_len_mean": {
+    "p10": 9.0,
+    "median": 10.3,
+    "p90": 11.7,
+    "min": 8.7,
+    "max": 12.0
+   },
+   "line_len_median": {
+    "p10": 9.4,
+    "median": 11.0,
+    "p90": 12.6,
+    "min": 9,
+    "max": 13
+   },
+   "exclaim_per_1000": {
+    "p10": 3.2,
+    "median": 15.9,
+    "p90": 28.7,
+    "max": 31.9
+   },
+   "question_per_1000": {
+    "p10": 0.0,
+    "median": 0.0,
+    "p90": 0.0,
+    "max": 0.0
+   },
+   "ellipsis_per_1000": {
+    "p10": 0.0,
+    "median": 0.0,
+    "p90": 0.0,
+    "max": 0.0
+   },
+   "emoji_per_1000": {
+    "p10": 0.0,
+    "median": 0.0,
+    "p90": 0.0,
+    "max": 0.0
+   },
+   "latin_per_1000": {
+    "p10": 0.0,
+    "median": 0.0,
+    "p90": 0.0,
+    "max": 0.0
+   },
+   "bold_per_1000": {
+    "p10": 1.1,
+    "median": 5.3,
+    "p90": 9.5,
+    "max": 10.6
+   },
+   "en_dash_per_1000": {
+    "p10": 0.0,
+    "median": 0.0,
+    "p90": 0.0,
+    "max": 0.0
+   },
+   "hyphen_dash_per_1000": {
+    "p10": 2.1,
+    "median": 10.7,
+    "p90": 19.2,
+    "max": 21.3
+   },
+   "colon_line_end_per_1000": {
+    "p10": 1.1,
+    "median": 5.3,
+    "p90": 9.5,
+    "max": 10.6
+   },
+   "we_per_1000": {
+    "p10": 1.1,
+    "median": 5.3,
+    "p90": 9.5,
+    "max": 10.6
+   },
+   "first_sing_per_1000": {
+    "p10": 0.0,
+    "median": 0.0,
+    "p90": 0.0,
+    "max": 0.0
+   },
+   "addr_plural_per_1000": {
+    "p10": 0.0,
+    "median": 0.0,
+    "p90": 0.0,
+    "max": 0.0
+   },
+   "addr_masc_sing_per_1000": {
+    "p10": 0.0,
+    "median": 0.0,
+    "p90": 0.0,
+    "max": 0.0
+   },
+   "addr_slash_per_1000": {
+    "p10": 0.0,
+    "median": 0.0,
+    "p90": 0.0,
+    "max": 0.0
+   },
+   "quote_marks": {
+    "gershayim": 0,
+    "ascii": 0,
+    "curly": 0
+   }
+  },
+  "email": {
+   "pages": 190,
+   "words_median": 186.0,
+   "sent_len_median": {
+    "p10": 4.0,
+    "median": 5.0,
+    "p90": 7.0,
+    "min": 3,
+    "max": 10
+   },
+   "sent_len_mean": {
+    "p10": 4.8,
+    "median": 6.1,
+    "p90": 7.6,
+    "min": 3.4,
+    "max": 9.7
+   },
+   "line_len_median": {
+    "p10": 4.0,
+    "median": 5.0,
+    "p90": 6.0,
+    "min": 2,
+    "max": 10
+   },
+   "exclaim_per_1000": {
+    "p10": 0.0,
+    "median": 2.3,
+    "p90": 11.0,
+    "max": 38.5
+   },
+   "question_per_1000": {
+    "p10": 0.0,
+    "median": 3.1,
+    "p90": 14.1,
+    "max": 39.2
+   },
+   "ellipsis_per_1000": {
+    "p10": 0.0,
+    "median": 0.0,
+    "p90": 0.0,
+    "max": 13.9
+   },
+   "emoji_per_1000": {
+    "p10": 15.9,
+    "median": 63.4,
+    "p90": 98.2,
+    "max": 144.0
+   },
+   "latin_per_1000": {
+    "p10": 0.0,
+    "median": 0.0,
+    "p90": 9.5,
+    "max": 29.9
+   },
+   "bold_per_1000": {
+    "p10": 44.9,
+    "median": 89.5,
+    "p90": 150.0,
+    "max": 295.5
+   },
+   "en_dash_per_1000": {
+    "p10": 0.0,
+    "median": 0.0,
+    "p90": 2.5,
+    "max": 13.8
+   },
+   "hyphen_dash_per_1000": {
+    "p10": 0.0,
+    "median": 0.0,
+    "p90": 11.5,
+    "max": 31.8
+   },
+   "colon_line_end_per_1000": {
+    "p10": 0.0,
+    "median": 11.8,
+    "p90": 25.5,
+    "max": 49.8
+   },
+   "we_per_1000": {
+    "p10": 0.0,
+    "median": 6.4,
+    "p90": 20.0,
+    "max": 39.2
+   },
+   "first_sing_per_1000": {
+    "p10": 0.0,
+    "median": 0.0,
+    "p90": 8.8,
+    "max": 23.2
+   },
+   "addr_plural_per_1000": {
+    "p10": 13.4,
+    "median": 27.8,
+    "p90": 49.6,
+    "max": 87.0
+   },
+   "addr_masc_sing_per_1000": {
+    "p10": 0.0,
+    "median": 0.0,
+    "p90": 8.3,
+    "max": 48.4
+   },
+   "addr_slash_per_1000": {
+    "p10": 0.0,
+    "median": 0.0,
+    "p90": 0.0,
+    "max": 20.7
+   },
+   "quote_marks": {
+    "gershayim": 159,
+    "ascii": 693,
+    "curly": 123
+   }
+  },
+  "email_auto": {
+   "pages": 19,
+   "words_median": 129.0,
+   "sent_len_median": {
+    "p10": 3.8,
+    "median": 5.0,
+    "p90": 7.2,
+    "min": 3,
+    "max": 10
+   },
+   "sent_len_mean": {
+    "p10": 4.9,
+    "median": 5.4,
+    "p90": 9.1,
+    "min": 4.3,
+    "max": 10.2
+   },
+   "line_len_median": {
+    "p10": 3.0,
+    "median": 5.0,
+    "p90": 6.0,
+    "min": 3,
+    "max": 11
+   },
+   "exclaim_per_1000": {
+    "p10": 0.0,
+    "median": 0.0,
+    "p90": 12.0,
+    "max": 20.4
+   },
+   "question_per_1000": {
+    "p10": 0.0,
+    "median": 0.0,
+    "p90": 16.3,
+    "max": 20.4
+   },
+   "ellipsis_per_1000": {
+    "p10": 0.0,
+    "median": 0.0,
+    "p90": 0.0,
+    "max": 12.4
+   },
+   "emoji_per_1000": {
+    "p10": 0.0,
+    "median": 27.7,
+    "p90": 64.0,
+    "max": 70.3
+   },
+   "latin_per_1000": {
+    "p10": 0.0,
+    "median": 0.0,
+    "p90": 0.0,
+    "max": 0.0
+   },
+   "bold_per_1000": {
+    "p10": 40.3,
+    "median": 72.9,
+    "p90": 174.8,
+    "max": 187.5
+   },
+   "en_dash_per_1000": {
+    "p10": 0.0,
+    "median": 0.0,
+    "p90": 0.0,
+    "max": 0.0
+   },
+   "hyphen_dash_per_1000": {
+    "p10": 0.0,
+    "median": 0.0,
+    "p90": 12.9,
+    "max": 38.5
+   },
+   "colon_line_end_per_1000": {
+    "p10": 0.0,
+    "median": 10.4,
+    "p90": 19.9,
+    "max": 28.6
+   },
+   "we_per_1000": {
+    "p10": 0.0,
+    "median": 10.3,
+    "p90": 37.9,
+    "max": 40.5
+   },
+   "first_sing_per_1000": {
+    "p10": 0.0,
+    "median": 0.0,
+    "p90": 0.0,
+    "max": 0.0
+   },
+   "addr_plural_per_1000": {
+    "p10": 18.8,
+    "median": 36.0,
+    "p90": 61.4,
+    "max": 62.5
+   },
+   "addr_masc_sing_per_1000": {
+    "p10": 0.0,
+    "median": 0.0,
+    "p90": 28.1,
+    "max": 57.1
+   },
+   "addr_slash_per_1000": {
+    "p10": 0.0,
+    "median": 0.0,
+    "p90": 0.8,
+    "max": 4.0
+   },
+   "quote_marks": {
+    "gershayim": 8,
+    "ascii": 56,
+    "curly": 4
+   }
+  },
+  "whatsapp": {
+   "pages": 21,
+   "words_median": 68.0,
+   "sent_len_median": {
+    "p10": 5.0,
+    "median": 8.0,
+    "p90": 11.0,
+    "min": 3,
+    "max": 23
+   },
+   "sent_len_mean": {
+    "p10": 5.3,
+    "median": 8.5,
+    "p90": 11.0,
+    "min": 5.1,
+    "max": 23.0
+   },
+   "line_len_median": {
+    "p10": 4.0,
+    "median": 8.0,
+    "p90": 19.0,
+    "min": 2,
+    "max": 25
+   },
+   "exclaim_per_1000": {
+    "p10": 0.0,
+    "median": 0.0,
+    "p90": 29.4,
+    "max": 53.3
+   },
+   "question_per_1000": {
+    "p10": 0.0,
+    "median": 0.0,
+    "p90": 27.0,
+    "max": 48.8
+   },
+   "ellipsis_per_1000": {
+    "p10": 0.0,
+    "median": 0.0,
+    "p90": 0.0,
+    "max": 0.0
+   },
+   "emoji_per_1000": {
+    "p10": 11.8,
+    "median": 35.1,
+    "p90": 63.1,
+    "max": 102.9
+   },
+   "latin_per_1000": {
+    "p10": 0.0,
+    "median": 0.0,
+    "p90": 0.0,
+    "max": 12.2
+   },
+   "bold_per_1000": {
+    "p10": 0.0,
+    "median": 26.7,
+    "p90": 69.4,
+    "max": 89.3
+   },
+   "en_dash_per_1000": {
+    "p10": 0.0,
+    "median": 0.0,
+    "p90": 0.0,
+    "max": 58.8
+   },
+   "hyphen_dash_per_1000": {
+    "p10": 0.0,
+    "median": 0.0,
+    "p90": 0.0,
+    "max": 0.0
+   },
+   "colon_line_end_per_1000": {
+    "p10": 0.0,
+    "median": 0.0,
+    "p90": 12.7,
+    "max": 19.2
+   },
+   "we_per_1000": {
+    "p10": 0.0,
+    "median": 0.0,
+    "p90": 38.5,
+    "max": 48.4
+   },
+   "first_sing_per_1000": {
+    "p10": 0.0,
+    "median": 0.0,
+    "p90": 0.0,
+    "max": 25.3
+   },
+   "addr_plural_per_1000": {
+    "p10": 0.0,
+    "median": 16.1,
+    "p90": 41.7,
+    "max": 53.3
+   },
+   "addr_masc_sing_per_1000": {
+    "p10": 0.0,
+    "median": 0.0,
+    "p90": 17.9,
+    "max": 50.6
+   },
+   "addr_slash_per_1000": {
+    "p10": 0.0,
+    "median": 0.0,
+    "p90": 0.0,
+    "max": 0.0
+   },
+   "quote_marks": {
+    "gershayim": 2,
+    "ascii": 10,
+    "curly": 0
+   }
+  },
+  "ad": {
+   "pages": 73,
+   "words_median": 69.0,
+   "sent_len_median": {
+    "p10": 6.0,
+    "median": 7.0,
+    "p90": 10.0,
+    "min": 4,
+    "max": 25
+   },
+   "sent_len_mean": {
+    "p10": 5.9,
+    "median": 7.8,
+    "p90": 10.7,
+    "min": 4.9,
+    "max": 18.5
+   },
+   "line_len_median": {
+    "p10": 6.0,
+    "median": 8.0,
+    "p90": 17.0,
+    "min": 4,
+    "max": 37
+   },
+   "exclaim_per_1000": {
+    "p10": 0.0,
+    "median": 0.0,
+    "p90": 39.0,
+    "max": 63.8
+   },
+   "question_per_1000": {
+    "p10": 0.0,
+    "median": 0.0,
+    "p90": 30.3,
+    "max": 71.4
+   },
+   "ellipsis_per_1000": {
+    "p10": 0.0,
+    "median": 0.0,
+    "p90": 2.9,
+    "max": 24.4
+   },
+   "emoji_per_1000": {
+    "p10": 0.0,
+    "median": 0.0,
+    "p90": 74.2,
+    "max": 113.6
+   },
+   "latin_per_1000": {
+    "p10": 0.0,
+    "median": 0.0,
+    "p90": 0.0,
+    "max": 24.1
+   },
+   "bold_per_1000": {
+    "p10": 0.0,
+    "median": 0.0,
+    "p90": 0.0,
+    "max": 15.4
+   },
+   "en_dash_per_1000": {
+    "p10": 0.0,
+    "median": 0.0,
+    "p90": 3.3,
+    "max": 71.4
+   },
+   "hyphen_dash_per_1000": {
+    "p10": 0.0,
+    "median": 0.0,
+    "p90": 41.1,
+    "max": 65.2
+   },
+   "colon_line_end_per_1000": {
+    "p10": 0.0,
+    "median": 0.0,
+    "p90": 24.4,
+    "max": 100.0
+   },
+   "we_per_1000": {
+    "p10": 0.0,
+    "median": 0.0,
+    "p90": 13.5,
+    "max": 50.0
+   },
+   "first_sing_per_1000": {
+    "p10": 0.0,
+    "median": 0.0,
+    "p90": 0.0,
+    "max": 30.3
+   },
+   "addr_plural_per_1000": {
+    "p10": 0.0,
+    "median": 32.3,
+    "p90": 80.7,
+    "max": 115.4
+   },
+   "addr_masc_sing_per_1000": {
+    "p10": 0.0,
+    "median": 0.0,
+    "p90": 4.8,
+    "max": 71.4
+   },
+   "addr_slash_per_1000": {
+    "p10": 0.0,
+    "median": 0.0,
+    "p90": 0.0,
+    "max": 0.0
+   },
+   "quote_marks": {
+    "gershayim": 5,
+    "ascii": 89,
+    "curly": 14
+   }
+  }
+ }
+}

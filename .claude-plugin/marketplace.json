@@ -1,0 +1,16 @@
+{
+  "name": "teva-club",
+  "owner": {
+    "name": "Teva Club"
+  },
+  "metadata": {
+    "description": "Skills for Teva Club (טבע קלאב)"
+  },
+  "plugins": [
+    {
+      "name": "teva-club-copy",
+      "source": "./plugins/teva-club-copy",
+      "description": "כתיבת קופי בקול של טבע קלאב: דפים, מיילים, ווטסאפ ומודעות"
+    }
+  ]
+}
