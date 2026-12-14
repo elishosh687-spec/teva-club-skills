@@ -93,7 +93,9 @@ old e-mail, a lecturer's title from a page) goes in with **לאמת:** in front 
 ## STEP 2 - Read the real thing before writing (never write from memory of the voice)
 
 Start with the type's recipe (`python3 $SKILL/scripts/catalog.py recipe <NN>`): its purpose, structure, length, the
-subject lines that worked and two or three real lines the club sent. Then the whole texts:
+subject lines that worked and two or three real lines the club sent. The recipe is a map, not the voice: it never
+replaces reading whole texts. A draft written from the recipe alone came out formal and dense, and a blind judge
+preferred the old draft written from whole e-mails (14/12/2026). So always `show` two or three whole texts as well:
 
 ```bash
 python3 $SKILL/scripts/examples.py list --type landing            # the catalog (also webinar, club, category, lms_course,

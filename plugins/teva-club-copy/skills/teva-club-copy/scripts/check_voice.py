@@ -192,6 +192,16 @@ def main():
             eb = RULES['email_body_words']
             warn('body_long', f'{n_body} words in the body (up to {limit}); {eb["why"]}' + (f' ({eb["stats"]})' if eb.get('stats') else ''))
 
+        # every line of their e-mails is a paragraph of its own (181 of 181 e-mails of 2026, 19 of 19 automatic ones)
+        glued = []
+        for block in re.split(r'\n\s*\n', re.sub(r'<!--.*?-->', '', body, flags=re.S)):
+            ls = [l.strip() for l in block.split('\n') if l.strip() and not re.match(r'\s*([-•*]|\d+\.|>|\[|#)', l)]
+            if len(ls) >= 2:
+                glued.append(ls[0][:40])
+        if glued:
+            warn('lines_glued', f'{len(glued)} blocks of lines with no blank line between them, e.g. "{glued[0]}"; '
+                 'in their e-mails every line is a paragraph of its own')
+
     # 7. an SMS (copy/2026-11-18_sms-registrants): UCS-2 parts, no emoji, the opt-out line
     if kind == 'sms':
         sm = RULES['sms']
